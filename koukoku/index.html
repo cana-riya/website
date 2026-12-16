@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- カナリヤ株式会社 決算公告ページ（https://cana-riya.com/koukoku/）
+     デザインはトップのComing Soonページと共通（白背景 / 社名=Shippori Mincho / 本文=Noto Sans JP / アクセント=#A8441F）
+
+     【毎年の更新方法】
+     1. 貸借対照表のPDFをこの koukoku フォルダに置く（例：2027-11.pdf）
+     2. 下の「公告一覧」の <ul> の先頭に、見本の行をコピーして1行足す（新しい順）
+     掲載が1件以上になると「現在掲載している公告はありません」は自動で消えます。
+     各年の公告は定時株主総会から5年間掲載し、期限が過ぎた行とPDFは削除する。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決算公告｜カナリヤ株式会社</title>
+<meta name="description" content="カナリヤ株式会社の決算公告です。">
+<link rel="canonical" href="https://cana-riya.com/koukoku/">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root { --text:#1A1A1A; --sub:#4A4540; --muted:#55504B; --accent:#A8441F; --line:#E8E3DE; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:#ffffff; color:var(--text);
+    font-family:"Noto Sans JP", system-ui, sans-serif; line-height:1.9;
+    min-height:100vh; display:flex; justify-content:center;
+    padding:64px clamp(20px,5vw,80px); -webkit-font-smoothing:antialiased;
+  }
+  main { width:100%; max-width:640px; }
+  .brand { display:flex; align-items:center; gap:12px; color:inherit; text-decoration:none; }
+  .brand img { width:40px; height:40px; }
+  .brand span { font-family:"Shippori Mincho", serif; font-weight:800; font-size:22px; letter-spacing:.04em; }
+  .eyebrow { margin-top:56px; color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.18em; }
+  h1 { font-family:"Shippori Mincho", serif; font-weight:800; font-size:clamp(26px,4.4vw,36px); letter-spacing:.04em; line-height:1.4; }
+  .list { list-style:none; margin-top:32px; border-top:1px solid var(--line); }
+  .list li { border-bottom:1px solid var(--line); }
+  .list a { display:flex; justify-content:space-between; gap:16px; padding:18px 4px; color:var(--text); text-decoration:none; }
+  .list a:hover .pdf { color:#C45832; }
+  .pdf { color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.08em; white-space:nowrap; }
+  .none { margin-top:32px; padding:18px 4px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--sub); }
+  .list:empty { display:none; }
+  .list:has(li) ~ .none { display:none; } /* 掲載が1件以上あれば「ありません」を隠す */
+  footer { margin-top:72px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/"><img src="../assets/logo.png" alt=""><span>カナリヤ株式会社</span></a>
+
+    <p class="eyebrow">PUBLIC NOTICE</p>
+    <h1>決算公告</h1>
+
+    <!-- 公告一覧（新しい順）。見本：
+    <li><a href="2027-11.pdf" target="_blank" rel="noopener">第1期 決算公告（2027年11月30日現在の貸借対照表）<span class="pdf">PDF</span></a></li>
+    -->
+    <ul class="list"></ul>
+    <p class="none">現在掲載している公告はありません。</p>
+
+    <footer><a href="/">トップページへ</a></footer>
+  </main>
+</body>
+</html>
