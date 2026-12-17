@@ -1,8 +1,23 @@
 # cana-riya.com
 
-カナリヤ株式会社のウェブサイト（GitHub Pagesで公開）。
+カナリヤ株式会社のコーポレートサイト（GitHub Pages）。
 
-- `index.html` … トップページ（現在はComing Soon）
-- `assets/` … ロゴ・ファビコン・OGP画像
-- `CNAME` … 独自ドメイン（cana-riya.com）の指定
-- `koukoku/` … 決算公告ページ（https://cana-riya.com/koukoku/）。毎年、貸借対照表PDFをこのフォルダに置き、`koukoku/index.html` の一覧に1行足す（手順はファイル冒頭のメモ）
+- 元のデザイン：Claudeのデザイン「カナリヤ株式会社 コーポレートLP」
+- 各ページは `tools/build.py` でデザインの `*.dc.html` から書き出したもの（ビルド用ファイルはプロジェクトの共有フォルダ「カナリヤ_LP/site_preview_20261217」にある）
+
+## ページ
+
+| URL | 内容 |
+| --- | --- |
+| / | トップ |
+| /company/ | 会社情報（会社概要・事業目的・公告の方法） |
+| /koukoku/ | 決算公告（電子公告。登記するURL） |
+| /privacy/ | プライバシーポリシー |
+| /members/ | メンバー紹介 |
+| /oshimai-design/ /hajimari-design/ /fun-facility/ /tsumameru/ /workshop/ | 事業紹介 |
+
+## 決算公告の更新
+
+1. 貸借対照表のPDFを `koukoku/` に置く（例：`koukoku/2027-11.pdf`）
+2. `koukoku/index.html` の `<ul class="kk-list">` の先頭に `<li>` を1行足す（書き方はファイル内のコメント参照）
+3. 定時株主総会の終結の日後5年を経過する日まで掲載する

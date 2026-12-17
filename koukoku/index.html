@@ -1,66 +1,105 @@
 <!doctype html>
-<!-- カナリヤ株式会社 決算公告ページ（https://cana-riya.com/koukoku/）
-     デザインはトップのComing Soonページと共通（白背景 / 社名=Shippori Mincho / 本文=Noto Sans JP / アクセント=#A8441F）
-
-     【毎年の更新方法】
-     1. 貸借対照表のPDFをこの koukoku フォルダに置く（例：2027-11.pdf）
-     2. 下の「公告一覧」の <ul> の先頭に、見本の行をコピーして1行足す（新しい順）
-     掲載が1件以上になると「現在掲載している公告はありません」は自動で消えます。
-     各年の公告は定時株主総会から5年間掲載し、期限が過ぎた行とPDFは削除する。 -->
+<!-- カナリヤ株式会社 コーポレートサイト。Claudeのデザイン「カナリヤ株式会社 コーポレートLP」から tools/build.py で書き出し -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>決算公告｜カナリヤ株式会社</title>
-<meta name="description" content="カナリヤ株式会社の決算公告です。">
+<meta name="description" content="未知の未来を共に進む。カナリヤ株式会社のコーポレートサイトです。">
 <link rel="canonical" href="https://cana-riya.com/koukoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="カナリヤ株式会社">
+<meta property="og:title" content="決算公告｜カナリヤ株式会社">
+<meta property="og:url" content="https://cana-riya.com/koukoku/">
+<meta property="og:image" content="https://cana-riya.com/assets/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho:wght@500;700;800&amp;display=swap">
 <style>
-  :root { --text:#1A1A1A; --sub:#4A4540; --muted:#55504B; --accent:#A8441F; --line:#E8E3DE; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body {
-    background:#ffffff; color:var(--text);
-    font-family:"Noto Sans JP", system-ui, sans-serif; line-height:1.9;
-    min-height:100vh; display:flex; justify-content:center;
-    padding:64px clamp(20px,5vw,80px); -webkit-font-smoothing:antialiased;
-  }
-  main { width:100%; max-width:640px; }
-  .brand { display:flex; align-items:center; gap:12px; color:inherit; text-decoration:none; }
-  .brand img { width:40px; height:40px; }
-  .brand span { font-family:"Shippori Mincho", serif; font-weight:800; font-size:22px; letter-spacing:.04em; }
-  .eyebrow { margin-top:56px; color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.18em; }
-  h1 { font-family:"Shippori Mincho", serif; font-weight:800; font-size:clamp(26px,4.4vw,36px); letter-spacing:.04em; line-height:1.4; }
-  .list { list-style:none; margin-top:32px; border-top:1px solid var(--line); }
-  .list li { border-bottom:1px solid var(--line); }
-  .list a { display:flex; justify-content:space-between; gap:16px; padding:18px 4px; color:var(--text); text-decoration:none; }
-  .list a:hover .pdf { color:#C45832; }
-  .pdf { color:var(--accent); font-weight:700; font-size:13px; letter-spacing:.08em; white-space:nowrap; }
-  .none { margin-top:32px; padding:18px 4px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--sub); }
-  .list:empty { display:none; }
-  .list:has(li) ~ .none { display:none; } /* 掲載が1件以上あれば「ありません」を隠す */
-  footer { margin-top:72px; color:var(--muted); font-size:13px; }
-  footer a { color:var(--accent); }
+body{margin:0}
+a{color:#A8441F}a:hover{color:#7E3115}
+</style>
+<style>
+.ci-h2{margin:56px 0 16px;padding-top:24px;border-top:1px solid #E8E3DE;font-family:'Shippori Mincho',serif;font-weight:700;font-size:22px;line-height:1.5}
+.ci-dl{margin:0}
+.ci-dl > div{display:flex;flex-wrap:wrap;gap:4px 32px;padding:16px 0;border-bottom:1px solid #E8E3DE}
+.ci-dl > div:first-child{border-top:1px solid #E8E3DE}
+.ci-dl dt{flex:0 0 140px;font-weight:700}
+.ci-dl dd{flex:1 1 260px;margin:0;overflow-wrap:anywhere}
+.ci-ol{margin:0;padding-left:1.8em;font-size:15px;color:#4A4540}
+.ci-ol li{padding:4px 0}
+.ci-note,.ci-p{margin:0 0 16px;font-size:15px;color:#4A4540}
+.ci-note{font-size:14px;color:#55504B}
+.ci-links{margin:0;padding:0;list-style:none;border-top:1px solid #E8E3DE}
+.ci-links li{border-bottom:1px solid #E8E3DE}
+.ci-links a{display:block;padding:16px 4px;color:#1A1A1A;text-decoration:none;font-size:15px}
+.ci-links a::after{content:" →";color:#A8441F}
+.tbd{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid #C45832;color:#A8441F;font-size:11px;font-weight:700;line-height:20px;vertical-align:2px;border-radius:2px}
+.kk-list{margin:0 0 32px;padding:0;list-style:none;border-top:1px solid #E8E3DE}
+.kk-list:not(:has(li)){display:none}
+.kk-list:has(li) + .kk-empty{display:none}
+.kk-list li{border-bottom:1px solid #E8E3DE}
+.kk-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;min-height:44px;box-sizing:border-box;color:#1A1A1A;text-decoration:none;font-size:15px}
+.kk-pdf{color:#A8441F;font-weight:700;font-size:13px;letter-spacing:.08em;white-space:nowrap}
+.kk-empty{margin:0 0 32px;padding:18px 4px;border-top:1px solid #E8E3DE;border-bottom:1px solid #E8E3DE;font-size:15px;color:#4A4540}
 </style>
 </head>
 <body>
-  <main>
-    <a class="brand" href="/"><img src="../assets/logo.png" alt=""><span>カナリヤ株式会社</span></a>
+<div style="width:100%;background:#ffffff;color:#1A1A1A;font-family:'Noto Sans JP',sans-serif;font-size:16px;line-height:1.9">
 
-    <p class="eyebrow">PUBLIC NOTICE</p>
-    <h1>決算公告</h1>
+<header style="width:100%;box-sizing:border-box;background:#ffffff;font-family:'Noto Sans JP',sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:20px clamp(20px,5vw,80px);border-bottom:1px solid #E8E3DE">
+<a href="../" style="display:flex;align-items:center;gap:12px;color:#1A1A1A;text-decoration:none">
+<img src="../assets/logo-canariya.png" alt="カナリヤのロゴ（酸素ボンベを背負った鳥）" style="width:40px;height:auto">
+<span style="font-family:'Shippori Mincho',serif;font-weight:800;font-size:22px;letter-spacing:0.04em">カナリヤ株式会社</span>
+</a>
+<nav style="display:flex;flex-wrap:wrap;gap:4px 28px;font-size:14px;font-weight:500">
+<a href="../#business" style="color:#1A1A1A;text-decoration:none;padding:10px 0">事業内容</a>
+<a href="../#works" style="color:#1A1A1A;text-decoration:none;padding:10px 0">取り組み・実績</a>
+<a href="../company/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">会社概要</a>
+<a target="_blank" rel="noopener" href="https://forms.gle/eepQBMBpHgSvSLae6" style="color:#1A1A1A;text-decoration:none;padding:10px 0">お問い合わせ</a>
+</nav>
+</header>
 
-    <!-- 公告一覧（新しい順）。見本：
-    <li><a href="2027-11.pdf" target="_blank" rel="noopener">第1期 決算公告（2027年11月30日現在の貸借対照表）<span class="pdf">PDF</span></a></li>
-    -->
-    <ul class="list"></ul>
-    <p class="none">現在掲載している公告はありません。</p>
+<!-- 決算公告ページ（/koukoku/）の本文。
+     更新方法：貸借対照表のPDFをこのフォルダ（koukoku/）に置き、下の <ul> の先頭に <li> を1行足す（新しい順）。
+     例：<li><a href="2027-11.pdf" target="_blank" rel="noopener"><span>第1期 決算公告（2027年11月30日現在の貸借対照表）</span><span class="kk-pdf">PDF</span></a></li>
+     公告は定時株主総会の終結の日後5年を経過する日まで掲載する。<li> が1つもないときは「現在掲載している公告はありません。」が表示される。 -->
+<section style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,80px) clamp(48px,7vw,96px)">
+<div style="max-width:820px;margin:0 auto">
+<p style="margin:0 0 32px;font-size:13px;color:#55504B"><a href="../" style="color:#55504B">TOP</a> ／ 決算公告</p>
+<h1 style="margin:0 0 16px;font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.3">決算公告</h1>
+<p style="margin:0 0 40px;font-size:15px;color:#4A4540">会社法第440条に基づく決算公告を掲載しています。当会社の公告は電子公告により行います。ただし、事故その他やむを得ない事由によって電子公告による公告をすることができない場合は、官報に掲載する方法により行います。</p>
+<h2 style="margin:0 0 12px;padding-top:24px;border-top:1px solid #E8E3DE;font-family:'Shippori Mincho',serif;font-weight:700;font-size:22px;line-height:1.5">掲載中の公告</h2>
+<ul class="kk-list">
+</ul>
+<p class="kk-empty">現在掲載している公告はありません。</p>
+<p style="margin:0;font-size:14px;color:#55504B">カナリヤ株式会社　<a href="../company/" style="color:#55504B">会社情報</a></p>
+</div>
+</section>
 
-    <footer><a href="/">トップページへ</a></footer>
-  </main>
+
+<footer style="width:100%;box-sizing:border-box;background:#ffffff;font-family:'Noto Sans JP',sans-serif;line-height:1.9;padding:32px clamp(20px,5vw,80px) 40px;border-top:1px solid #E8E3DE;font-size:13px;color:#55504B">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px">
+<span style="font-family:'Shippori Mincho',serif;font-weight:700;font-size:15px;color:#1A1A1A">カナリヤ株式会社</span>
+<nav style="display:flex;flex-wrap:wrap;gap:0 28px;font-size:14px">
+<a href="../" style="color:#1A1A1A;text-decoration:none;padding:10px 0">TOP</a>
+<a href="../#business" style="color:#1A1A1A;text-decoration:none;padding:10px 0">事業概要</a>
+<a href="https://note.com/cana_riya" target="_blank" rel="noopener" style="color:#1A1A1A;text-decoration:none;padding:10px 0">公式ブログ</a>
+<a target="_blank" rel="noopener" href="https://forms.gle/eepQBMBpHgSvSLae6" style="color:#1A1A1A;text-decoration:none;padding:10px 0">お問い合わせ</a>
+<a href="../company/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">会社情報</a>
+<a href="../privacy/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">プライバシーポリシー</a>
+<a href="../koukoku/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">決算公告</a>
+</nav>
+</div>
+<span>© 2026 Canariya Inc. cana-riya.com</span>
+</div>
+</footer>
+
+</div>
 </body>
 </html>

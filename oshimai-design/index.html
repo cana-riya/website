@@ -1,0 +1,262 @@
+<!doctype html>
+<!-- カナリヤ株式会社 コーポレートサイト。Claudeのデザイン「カナリヤ株式会社 コーポレートLP」から tools/build.py で書き出し -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おしまいのデザイン｜カナリヤ株式会社</title>
+<meta name="description" content="未知の未来を共に進む。カナリヤ株式会社のコーポレートサイトです。">
+<link rel="canonical" href="https://cana-riya.com/oshimai-design/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="カナリヤ株式会社">
+<meta property="og:title" content="おしまいのデザイン｜カナリヤ株式会社">
+<meta property="og:url" content="https://cana-riya.com/oshimai-design/">
+<meta property="og:image" content="https://cana-riya.com/assets/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho:wght@500;700;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;family=Zen+Old+Mincho:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+/* 「おしまいのデザイン」特設ページ
+   配色・書体は元の「おしまいのデザイン」LPに合わせる（深緑 #0A2B22・山吹 #F8B500、白地と深緑の段を交互に）。
+   ヘッダーとフッターだけはコーポレートLPと共通の部品を使い、サイト内の行き来をそろえる。 */
+.om{--deep:#0A2B22;--ink:#E6EDE3;--mute:#9DB5A6;--yamabuki:#F8B500;--line:rgba(230,237,227,.2);
+  --paper:#FFFFFF;--ink-d:#0A2B22;--mute-d:#4B6157;--line-d:rgba(10,43,34,.18);--gold-d:#7A5600;
+  --mincho:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  font-family:var(--gothic);font-size:16px;line-height:1.9}
+.om a{color:inherit}
+.om h1,.om h2,.om h3{font-family:var(--mincho);font-weight:900;margin:0}
+.om p,.om ul{margin:0}
+.om-dark{background:var(--deep);color:var(--ink)}
+.om-light{background:var(--paper);color:var(--ink-d)}
+.om-sec{padding:clamp(56px,8vw,112px) clamp(20px,5vw,80px)}
+.om-in{max-width:1120px;margin:0 auto}
+.om-label{margin:0 0 14px;font-size:13px;letter-spacing:0.18em}
+.om-label b{font-weight:700;margin-right:0.8em}
+.om-dark .om-label{color:var(--mute)} .om-dark .om-label b{color:var(--yamabuki)}
+.om-light .om-label{color:var(--mute-d)} .om-light .om-label b{color:var(--gold-d)}
+.om-h2{margin:0 0 32px;font-size:clamp(26px,3.6vw,44px);line-height:1.45;letter-spacing:0.03em}
+.om-p{font-size:15px}
+.om-dark .om-p{color:var(--mute)} .om-light .om-p{color:var(--mute-d)}
+.om-y{color:var(--yamabuki)}
+.om-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--yamabuki);color:var(--deep) !important;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--yamabuki)}
+.om-dark .om-btn:hover{background:transparent;color:var(--yamabuki) !important}
+.om-light .om-btn:hover{background:var(--deep);border-color:var(--deep);color:var(--yamabuki) !important}
+.om-btn.line{background:transparent}
+.om-dark .om-btn.line{color:var(--ink) !important;border-color:var(--ink)}
+.om-dark .om-btn.line:hover{border-color:var(--yamabuki);color:var(--yamabuki) !important}
+.om-light .om-btn.line{color:var(--ink-d) !important;border-color:var(--ink-d)}
+.om-ask{margin:0 0 24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.om-ask li{font-size:16px;padding-left:16px;border-left:2px solid var(--yamabuki)}
+.om-grid{display:flex;flex-wrap:wrap;gap:32px}
+.om-card{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px;padding-top:20px}
+.om-light .om-card{border-top:1px solid var(--line-d)}
+.om-dark .om-card{border-top:1px solid var(--line)}
+.om-card h3{font-size:clamp(21px,2.2vw,26px);line-height:1.5}
+.om-tag{font-size:13px;font-weight:700;letter-spacing:0.14em}
+.om-light .om-tag{color:var(--gold-d)} .om-dark .om-tag{color:var(--mute)}
+.om-num{font-family:var(--mincho);font-weight:900;font-size:44px;line-height:1}
+.om-light .om-num{color:var(--gold-d)} .om-dark .om-num{color:var(--yamabuki)}
+.om-bar{height:4px;background:var(--yamabuki)}
+.om-first{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:0.12em;background:var(--deep);color:var(--yamabuki);padding:2px 10px}
+.om-rows{display:flex;flex-direction:column}
+.om-rows>div{display:flex;flex-wrap:wrap;gap:6px 48px;padding:20px 0;border-top:1px solid var(--line)}
+.om-rows>div:last-child{border-bottom:1px solid var(--line)}
+.om-rows h3{flex:0 1 340px;font-size:19px;line-height:1.6;font-weight:700}
+.om-rows h3 i{font-style:normal;color:var(--yamabuki);margin-right:0.7em}
+.om-rows p{flex:1 1 320px;min-width:0;font-size:15px;color:var(--mute)}
+.om-crumb{margin:0 0 32px;font-size:13px;color:var(--mute)}
+.om-crumb a{color:var(--mute)}
+</style>
+<style>
+.ci-h2{margin:56px 0 16px;padding-top:24px;border-top:1px solid #E8E3DE;font-family:'Shippori Mincho',serif;font-weight:700;font-size:22px;line-height:1.5}
+.ci-dl{margin:0}
+.ci-dl > div{display:flex;flex-wrap:wrap;gap:4px 32px;padding:16px 0;border-bottom:1px solid #E8E3DE}
+.ci-dl > div:first-child{border-top:1px solid #E8E3DE}
+.ci-dl dt{flex:0 0 140px;font-weight:700}
+.ci-dl dd{flex:1 1 260px;margin:0;overflow-wrap:anywhere}
+.ci-ol{margin:0;padding-left:1.8em;font-size:15px;color:#4A4540}
+.ci-ol li{padding:4px 0}
+.ci-note,.ci-p{margin:0 0 16px;font-size:15px;color:#4A4540}
+.ci-note{font-size:14px;color:#55504B}
+.ci-links{margin:0;padding:0;list-style:none;border-top:1px solid #E8E3DE}
+.ci-links li{border-bottom:1px solid #E8E3DE}
+.ci-links a{display:block;padding:16px 4px;color:#1A1A1A;text-decoration:none;font-size:15px}
+.ci-links a::after{content:" →";color:#A8441F}
+.tbd{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid #C45832;color:#A8441F;font-size:11px;font-weight:700;line-height:20px;vertical-align:2px;border-radius:2px}
+</style>
+</head>
+<body>
+<div style="width:100%;background:#ffffff;color:#1A1A1A;font-family:'Noto Sans JP',sans-serif">
+
+<header style="width:100%;box-sizing:border-box;background:#ffffff;font-family:'Noto Sans JP',sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:20px clamp(20px,5vw,80px);border-bottom:1px solid #E8E3DE">
+<a href="../" style="display:flex;align-items:center;gap:12px;color:#1A1A1A;text-decoration:none">
+<img src="../assets/logo-canariya.png" alt="カナリヤのロゴ（酸素ボンベを背負った鳥）" style="width:40px;height:auto">
+<span style="font-family:'Shippori Mincho',serif;font-weight:800;font-size:22px;letter-spacing:0.04em">カナリヤ株式会社</span>
+</a>
+<nav style="display:flex;flex-wrap:wrap;gap:4px 28px;font-size:14px;font-weight:500">
+<a href="../#business" style="color:#1A1A1A;text-decoration:none;padding:10px 0">事業内容</a>
+<a href="../#works" style="color:#1A1A1A;text-decoration:none;padding:10px 0">取り組み・実績</a>
+<a href="../company/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">会社概要</a>
+<a target="_blank" rel="noopener" href="https://forms.gle/eepQBMBpHgSvSLae6" style="color:#1A1A1A;text-decoration:none;padding:10px 0">お問い合わせ</a>
+</nav>
+</header>
+
+<div class="om">
+
+<!-- ヒーロー（深緑） -->
+<section class="om-dark" style="padding:clamp(56px,8vw,112px) clamp(20px,5vw,80px)">
+<div class="om-in">
+<p class="om-crumb"><a href="../">TOP</a> ／ <a href="../#business">事業内容</a> ／ おしまいのデザイン</p>
+<p style="margin:0 0 8px;font-family:var(--mincho);font-weight:900;font-size:56px;line-height:1;color:var(--yamabuki)">01</p>
+<p style="margin:0 0 20px;font-family:var(--mincho);font-weight:700;font-size:clamp(18px,2vw,22px);letter-spacing:0.06em">おしまいのデザイン<span style="color:var(--yamabuki)">。</span></p>
+<h1 style="font-size:clamp(32px,4.6vw,58px);line-height:1.35;letter-spacing:0.02em">施設のおしまいを、前向きに話し合う<em style="font-style:normal;color:var(--yamabuki)">。</em></h1>
+<p style="margin:28px 0 0;max-width:36em;font-size:17px;opacity:0.95">ゼロとみなされがちなおしまいを、新たな価値が生まれる土壌に変える。まずは、シリアスゲーム「もしまいゲーム」を使った「終わらせ方の研修」から始めませんか。</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px"><a class="om-btn" href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener">終わらせ方の研修を相談する</a><a class="om-btn line" href="#kenshu">研修・体験会の内容を見る</a></div>
+<p style="margin:20px 0 0;font-size:13px;color:var(--mute)">まだ終わりが決まっていなくても、ご相談いただけます。</p>
+</div>
+</section>
+
+<!-- ご相談の入口（白） -->
+<section class="om-sec om-light">
+<div class="om-in">
+<p class="om-label"><b>ご相談</b>こんなとき</p>
+<h2 class="om-h2">うちの自治体の施設も、おしまいを考えたい。</h2>
+<ul class="om-ask">
+<li>終わりの判断をする前に、考え方や進め方を整理したい。</li>
+<li>関係者が前向きに話し合い、合意できる場をつくりたい。</li>
+<li>終わりのあと、その場の価値をどう活かすかまで考えたい。</li>
+</ul>
+<p class="om-p">まずは「終わらせ方の研修」で、立場の違う人が同じテーブルで、おしまいについて話す体験から。</p>
+</div>
+</section>
+
+<!-- 研修・体験会（白） -->
+<section id="kenshu" class="om-sec om-light" style="border-top:1px solid rgba(10,43,34,.18)">
+<div class="om-in">
+<p class="om-label"><b>研修・体験会</b>おしまいを学ぶ</p>
+<h2 class="om-h2" style="margin-bottom:16px">終わらせ方の研修。</h2>
+<p class="om-p" style="max-width:40em;margin-bottom:48px">社会課題を解決するシリアスゲーム「もしまいゲーム」を使い、施設のおしまいについて、立場の違う人が対等に、前向きに話し合う体験をします。</p>
+<div class="om-grid">
+<article class="om-card"><p class="om-tag">まずは体験</p><h3>もしまいゲーム体験会</h3><p class="om-p">ゲームを実際に遊び、おしまいの話し合いがどのように進むのかを体験します。</p><a class="om-btn" style="align-self:flex-start;margin-top:6px" href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener">体験会を相談する</a></article>
+<article class="om-card"><p class="om-tag">おしまいを学ぶ</p><h3>終わらせ方の研修</h3><p class="om-p">「もしまいゲーム」を使った研修として実施します。内容・時間・人数などは、ご相談のうえで決めます。</p><a class="om-btn" style="align-self:flex-start;margin-top:6px" href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener">研修を相談する</a></article>
+</div>
+<div style="margin-top:72px;padding-top:56px;border-top:1px solid var(--line-d);max-width:44em">
+<p class="om-label"><b>もしまいゲーム</b>について</p>
+<h3 style="margin:0 0 14px;font-size:clamp(22px,2.6vw,30px);line-height:1.5">内側の人と外側の人が、対等に話せる。</h3>
+<p class="om-p">理科ハウス（逗子市）の閉館に伴走するなかで、内側の人と外側の人が対等に前向きな対話をするために開発したボードゲームです。</p>
+</div>
+</div>
+</section>
+
+<!-- 間奏（深緑） -->
+<section class="om-sec om-dark" style="padding-top:clamp(88px,12vw,160px);padding-bottom:clamp(88px,12vw,160px)">
+<div class="om-in">
+<h2 style="margin:0 0 24px;font-size:clamp(34px,5.4vw,68px);line-height:1.35">良き終わりは、<br>良き始まり。</h2>
+<p style="font-size:16px;opacity:0.9">終わりは、ゼロではありません。次の価値が生まれる土壌です。</p>
+</div>
+</section>
+
+<!-- 三つの段階（白） -->
+<section id="steps" class="om-sec om-light">
+<div class="om-in">
+<p class="om-label"><b>三つの段階</b>学ぶ・設計する・伴走する</p>
+<h2 class="om-h2" style="margin-bottom:56px">おしまいは、段階を踏んで進めます。</h2>
+<div class="om-grid" style="align-items:flex-end">
+<article class="om-card" style="border-top:0;padding-top:0"><span class="om-first">まずはここから</span><p class="om-num">01</p><div class="om-bar" style="width:33%"></div><h3>おしまいを学ぶ</h3><p class="om-p">社会課題を解決するシリアスゲーム「もしまいゲーム」を使った研修を行います。</p></article>
+<article class="om-card" style="border-top:0;padding-top:0"><p class="om-num">02</p><div class="om-bar" style="width:66%"></div><h3>おしまいの設計・制作支援</h3><p class="om-p">クラウドファンディングやコミュニケーションの設計を行うアドバイザーとして、おしまいの準備を支えます。</p></article>
+<article class="om-card" style="border-top:0;padding-top:0"><p class="om-num">03</p><div class="om-bar" style="width:100%"></div><h3>おしまいの伴走</h3><p class="om-p">実際に施設のおしまいのプロセスに伴走します。その中で、さまざまなプロジェクトを行います。</p></article>
+</div>
+<div style="margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px">
+<p style="font-family:var(--mincho);font-weight:700;font-size:clamp(20px,2.4vw,26px)">どの段階からでも、ご相談ください。</p>
+<a class="om-btn" href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener">相談する</a>
+</div>
+</div>
+</section>
+
+<!-- 考え方（深緑） -->
+<section id="concept" class="om-sec om-dark">
+<div class="om-in" style="display:flex;flex-direction:column;gap:56px">
+<div>
+<p class="om-label"><b>考え方</b>おしまいを活かす</p>
+<h2 style="margin:0 0 32px;font-size:clamp(40px,6vw,76px);line-height:1.3;letter-spacing:0.04em">おしまいを活かす。</h2>
+<p style="max-width:34em;font-size:17px;margin-bottom:16px">良い運営は、良いおしまいを迎えられます。良いおしまいは、良い始まりと同じです。終わりを前向きに話し合える場と仕組みをつくり、その先で新しい価値が生まれる土壌を残します。</p>
+<p style="max-width:34em;font-size:17px">終わりを美化するのではなく、関係者の合意形成がされた終わり方を、おしまいの後まで考えてつくります。</p>
+</div>
+<div class="om-grid">
+<article class="om-card"><p class="om-num" style="font-size:28px;font-weight:700">一</p><h3 style="font-size:20px;font-weight:700">終わりの判断の前から関わる</h3><p class="om-p">決まってから呼ばれるのではなく、判断の前から並走します。</p></article>
+<article class="om-card"><p class="om-num" style="font-size:28px;font-weight:700">二</p><h3 style="font-size:20px;font-weight:700">合意形成された終わり方をつくる</h3><p class="om-p">良いおしまいとは、関係者の合意形成がされた終わり方です。</p></article>
+<article class="om-card"><p class="om-num" style="font-size:28px;font-weight:700">三</p><h3 style="font-size:20px;font-weight:700">おしまいの後まで考える</h3><p class="om-p">終わりの先に何をすべきかまで、一緒に考えます。</p></article>
+</div>
+<div class="om-grid" style="gap:32px 48px;padding-top:56px;border-top:1px solid var(--line)">
+<div style="flex:1 1 400px;min-width:0"><p style="font-size:13px;letter-spacing:0.2em;color:var(--mute);margin-bottom:6px">受益者</p><h3 style="margin:0 0 8px;font-size:22px;font-weight:700;line-height:1.6">次の世代</h3><p class="om-p">終わりの意思決定の場にいない、これからの世代に、新しい価値が生まれる土壌を引き継ぎます。</p></div>
+<div style="flex:1 1 400px;min-width:0"><p style="font-size:13px;letter-spacing:0.2em;color:var(--mute);margin-bottom:6px">ともに歩む相手</p><h3 style="margin:0 0 8px;font-size:22px;font-weight:700;line-height:1.6">終わりを支える側</h3><p class="om-p">自治体・行政・助成機関など、終わりの実務と判断を担う方々と、判断の前から並走します。</p></div>
+</div>
+<div class="om-rows">
+<div><h3><i>一</i>費用を見通す</h3><p>終わりに関わる予算を抑える道筋を、一緒に探します。</p></div>
+<div><h3><i>二</i>実務の負担を軽くする</h3><p>終わりの前後に必要になる調整や手続きを、実務の面から支えます。</p></div>
+<div><h3><i>三</i>説明できる終わりにする</h3><p>関係者への説明責任を果たし、合意形成された終わり方になるよう支えます。</p></div>
+</div>
+</div>
+</section>
+
+<!-- 対象・実践（白） -->
+<section id="works" class="om-sec om-light">
+<div class="om-in">
+<p class="om-label"><b>対象</b>どこから始めるか</p>
+<h2 style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 16px;font-weight:700;font-size:clamp(26px,4vw,46px);line-height:1.4"><span>博物館</span><i aria-hidden="true" style="font-style:normal;color:var(--gold-d);font-size:0.6em">▶</i><span>学校</span><i aria-hidden="true" style="font-style:normal;color:var(--gold-d);font-size:0.6em">▶</i><span>公共的な存在</span></h2>
+<p class="om-p" style="max-width:40em;margin-bottom:56px">不特定多数に開かれていて、終わると地域や社会に影響が出る場を、公共的な存在と考えています。運営主体は問いません。</p>
+<p class="om-label"><b>実践</b>これまでの取り組み</p>
+<div class="om-grid" style="margin-top:16px">
+<article class="om-card"><h3>「サイレント閉館」の提唱と調査</h3><p class="om-p">2024年12月に「サイレント閉館」という概念を提唱し、告知なく静かに閉じていく博物館の実態調査を進めています。</p></article>
+<article class="om-card"><h3>理科ハウス（逗子市）の閉館に伴走</h3><p class="om-p">科学館の閉館プロジェクトに伴走し、内側の人と外側の人が対等に前向きな対話をするためのボードゲーム「もしまいゲーム」を開発しました。</p></article>
+</div>
+</div>
+</section>
+
+<!-- ご相談（深緑） -->
+<section id="contact" class="om-dark" style="padding:clamp(88px,12vw,168px) clamp(20px,5vw,80px) clamp(56px,8vw,96px)">
+<div class="om-in" style="display:flex;flex-direction:column;gap:36px">
+<h2 style="font-size:clamp(28px,4.8vw,60px);line-height:1.4">終わりを迎える前から、<br>ご相談ください。</h2>
+<ul class="om-ask" style="margin:0">
+<li style="font-size:15px">終わりの判断をする前に、考え方や進め方を整理したい。</li>
+<li style="font-size:15px">関係者が前向きに話し合い、合意できる場をつくりたい。</li>
+<li style="font-size:15px">終わりのあと、その場の価値をどう活かすかまで考えたい。</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<a class="om-btn" href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener">終わらせ方の研修を相談する ↗</a>
+<a class="om-btn line" href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener">体験会を相談する ↗</a>
+</div>
+<p style="font-size:14px;color:var(--mute)">その他のご相談は<a href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener" style="color:var(--ink)">お問い合わせ</a>から。最新の情報は<a href="https://note.com/cana_riya" target="_blank" rel="noopener" style="color:var(--ink)">公式ブログ（note）</a>で。</p>
+<p aria-hidden="true" style="font-family:var(--mincho);font-weight:900;font-size:clamp(72px,12vw,160px);line-height:0.8;color:var(--yamabuki)">。</p>
+</div>
+</section>
+
+</div>
+
+<footer style="width:100%;box-sizing:border-box;background:#ffffff;font-family:'Noto Sans JP',sans-serif;line-height:1.9;padding:32px clamp(20px,5vw,80px) 40px;border-top:1px solid #E8E3DE;font-size:13px;color:#55504B">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px">
+<span style="font-family:'Shippori Mincho',serif;font-weight:700;font-size:15px;color:#1A1A1A">カナリヤ株式会社</span>
+<nav style="display:flex;flex-wrap:wrap;gap:0 28px;font-size:14px">
+<a href="../" style="color:#1A1A1A;text-decoration:none;padding:10px 0">TOP</a>
+<a href="../#business" style="color:#1A1A1A;text-decoration:none;padding:10px 0">事業概要</a>
+<a href="https://note.com/cana_riya" target="_blank" rel="noopener" style="color:#1A1A1A;text-decoration:none;padding:10px 0">公式ブログ</a>
+<a target="_blank" rel="noopener" href="https://forms.gle/eepQBMBpHgSvSLae6" style="color:#1A1A1A;text-decoration:none;padding:10px 0">お問い合わせ</a>
+<a href="../company/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">会社情報</a>
+<a href="../privacy/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">プライバシーポリシー</a>
+<a href="../koukoku/" style="color:#1A1A1A;text-decoration:none;padding:10px 0">決算公告</a>
+</nav>
+</div>
+<span>© 2026 Canariya Inc. cana-riya.com</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
