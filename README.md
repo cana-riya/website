@@ -13,6 +13,7 @@
 | /company/ | 会社情報（会社概要・事業目的・公告の方法） |
 | /koukoku/ | 決算公告（電子公告。登記するURL） |
 | /privacy/ | プライバシーポリシー |
+| /donation/ | ご寄付について（オンライン寄付・振込先は準備中） |
 | /members/ | メンバー紹介 |
 | /oshimai-design/ /hajimari-design/ /fun-facility/ /tsumameru/ /workshop/ | 事業紹介 |
 
