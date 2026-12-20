@@ -42,6 +42,7 @@ a{color:#A8441F}a:hover{color:#7E3115}
 .sp-lead{margin:0 0 40px;font-size:15px;color:#4A4540}
 .sp-btn{display:inline-block;margin:4px 0 0;padding:14px 32px;border:1px solid #C9C3BD;border-radius:2px;color:#8A847E;font-size:15px;font-weight:700;cursor:not-allowed}
 .tk-law dt{flex-basis:200px}
+.sp-manage{margin-top:16px;font-size:14px}
 </style>
 </head>
 <body>
@@ -61,7 +62,8 @@ a{color:#A8441F}a:hover{color:#7E3115}
 </header>
 
 <!-- 応援メルマガのご案内ページ（/support/）の本文。
-     配信サービスが決まったら、sp-apply の準備中ボタンを申込みページへのリンクに差し替える。
+     申込みはStripeの支払いリンク、解約・カード変更はStripeの会員用ページ（カスタマーポータル）。
+     Stripeを開設したら、sp-apply の準備中ボタンを支払いリンクに、「解約・カードの変更」の準備中を会員用ページのリンクに差し替える。
      特定商取引法に基づく表記は、このページの下の tk-law に置く。 -->
 <section style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,80px) clamp(48px,7vw,96px)">
 <div style="max-width:820px;margin:0 auto">
@@ -74,13 +76,16 @@ a{color:#A8441F}a:hover{color:#7E3115}
 <div><dt>お届けする内容</dt><dd>調査や事業の近況、活動の裏側などをお届けします。</dd></div>
 <div><dt>配信頻度</dt><dd>月○回</dd></div>
 <div><dt>購読料</dt><dd>月額○○円（税込）</dd></div>
-<div><dt>解約</dt><dd>いつでも解約できます。解約した月の末日まで配信をお届けします。</dd></div>
+<div><dt>お支払い</dt><dd>クレジットカードで、お申込み日から1か月ごとに自動でお支払いいただきます。</dd></div>
+<div><dt>解約</dt><dd>いつでも、ご自身で解約できます。解約後も、お支払い済みの期間の終わりまでお届けします。</dd></div>
 </dl>
 
 <h2 class="ci-h2">お申込み</h2>
 <div class="sp-apply">
 <p class="ci-p">お申込みの受付は準備中です。受付を始めましたら、このページでお知らせします。</p>
+<p class="ci-p">お申込みの前に、<a href="../support-terms/">応援メルマガ利用規約</a>をお読みください。お申込みの画面で、利用規約への同意をお願いしています。</p>
 <span class="sp-btn" aria-disabled="true">購読を申し込む（準備中）</span>
+<p class="ci-p sp-manage">ご購読中の方の解約・カードの変更：準備中</p>
 </div>
 
 <h2 class="ci-h2" id="law">特定商取引法に基づく表記</h2>
@@ -92,10 +97,12 @@ a{color:#A8441F}a:hover{color:#7E3115}
 <div><dt>お問い合わせ</dt><dd><a href="https://forms.gle/eepQBMBpHgSvSLae6" target="_blank" rel="noopener">お問い合わせフォーム</a></dd></div>
 <div><dt>販売価格</dt><dd>月額○○円（税込）</dd></div>
 <div><dt>商品代金以外の必要料金</dt><dd>インターネット接続にかかる通信料はお客様のご負担です。</dd></div>
-<div><dt>お支払い方法</dt><dd>クレジットカード</dd></div>
-<div><dt>お支払い時期</dt><dd>お申込み時に初月分、以降は毎月同じ日に自動で決済します。</dd></div>
-<div><dt>提供時期</dt><dd>お申込み後に配信するメールマガジンからお届けします。</dd></div>
-<div><dt>解約・返金</dt><dd>いつでも解約できます。デジタルコンテンツの性質上、お支払い済みの購読料の返金には応じかねます。</dd></div>
+<div><dt>お支払い方法</dt><dd>クレジットカード（決済サービス Stripe を利用します）</dd></div>
+<div><dt>お支払い時期</dt><dd>お申込み時に初回分をお支払いいただき、以降はお申込み日から1か月ごとに自動でお支払いいただきます。</dd></div>
+<div><dt>提供時期</dt><dd>お申込みの後、最初に配信する号からお届けします。お申込みの直後に、ご購読の確認メールをお送りします。</dd></div>
+<div><dt>契約期間</dt><dd>1か月ごとの自動更新です。解約のお手続きをされるまで続きます。</dd></div>
+<div><dt>解約の方法</dt><dd>このページの「解約・カードの変更」のリンク、または配信メールの末尾のリンクから、いつでもご自身で解約できます。解約後も、お支払い済みの期間の終わりまでお届けします。</dd></div>
+<div><dt>返金</dt><dd>デジタルコンテンツの性質上、お支払い済みの購読料の返金には応じかねます。</dd></div>
 </dl>
 
 <h2 class="ci-h2">お問い合わせ</h2>

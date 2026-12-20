@@ -14,6 +14,7 @@
 | /koukoku/ | 決算公告（電子公告。登記するURL） |
 | /privacy/ | プライバシーポリシー |
 | /support/ | 応援メルマガのご案内（特定商取引法に基づく表記を含む。申込みは準備中） |
+| /support-terms/ | 応援メルマガ利用規約（Stripeの支払いリンクで同意を求めるページ） |
 | /members/ | メンバー紹介 |
 | /oshimai-design/ /hajimari-design/ /fun-facility/ /tsumameru/ /workshop/ | 事業紹介 |
 
