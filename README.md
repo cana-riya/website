@@ -16,7 +16,7 @@
 | /support/ | 応援メルマガのご案内（特定商取引法に基づく表記を含む。申込みは準備中） |
 | /support-terms/ | 応援メルマガ利用規約（Stripeの支払いリンクで同意を求めるページ） |
 | /members/ | メンバー紹介 |
-| /oshimai-design/ /hajimari-design/ /fun-facility/ /tsumameru/ /workshop/ | 事業紹介 |
+| /oshimai-design/ /hajimari-design/ /tsumameru/ /workshop/ | 事業紹介（/fun-facility/ はトップからの導線を外し、残すか検討中） |
 
 ## 決算公告の更新
 
