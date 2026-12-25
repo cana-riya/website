@@ -1,0 +1,29 @@
+# 毎日、noteの新着記事をトップページの「最新情報」欄に反映する
+name: note feed
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 毎日 6:00（日本時間）
+  workflow_dispatch:        # GitHubの画面から手動でも動かせる
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: noteの記事を反映
+        run: python scripts/update_note.py
+      - name: 変更があればコミットしてサイトを更新
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "noteの新着記事を最新情報に反映"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
